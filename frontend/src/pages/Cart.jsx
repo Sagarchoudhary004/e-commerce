@@ -10,7 +10,7 @@ export default function Cart() {
   const subtotal = cart.reduce((total, item) => total + Number(item.price) * item.quantity, 0);
   const navigate = useNavigate();
   const handleCheckout = ()=>{
-     console.log("Cart data:", cart);
+    // console.log("Cart data:", cart);
     setCheckoutItems(cart);
     navigate("/checkout")
   }
