@@ -12,7 +12,7 @@ export default function Cart() {
   const handleCheckout = ()=>{
     // console.log("Cart data:", cart);
     // setCheckoutItems(cart);
-    setCheckoutItems(Cart)
+    setCheckoutItems(cart)
     navigate("/checkout")
   }
 

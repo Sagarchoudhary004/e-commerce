@@ -11,9 +11,9 @@ export default function MainLayout() {
         
         <div className="flex">
             <Sidebar/>
-            <main   >
+            <main className="flex-1 min-w-0"  >
             <Outlet/>
-            </main>
+            </main >
         </div>
     </div>
   )
