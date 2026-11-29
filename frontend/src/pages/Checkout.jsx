@@ -1,14 +1,18 @@
 
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
+
 import orderContext from '../context/orderContext';
 
 export default function Checkout() {
   const { checkoutItems } = useContext(orderContext);
-
+  const [showForm, setShowForm] = useState(false);
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0
   );
+  const openForm = () => {
+    setShowForm(true);
+  }
 
   return (
     <section className="min-h-screen w-full bg-gray-50 px-4 py-8 sm:px-6">
@@ -36,9 +40,48 @@ export default function Checkout() {
                 Where should we deliver your order?
               </p>
 
-              <button className="rounded-lg border border-blue-600 px-4 py-2 font-medium text-blue-600 hover:bg-blue-50">
+              <button onClick={openForm} className="rounded-lg border border-blue-600 px-4 py-2 font-medium text-blue-600 hover:bg-blue-50">
                 + Add New Address
               </button>
+              {showForm && (
+  <div className="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-5 sm:p-6">
+    <h2 className="mb-5 text-lg font-semibold text-gray-800">
+      Add New Address
+    </h2>
+
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <input
+        type="text"
+        placeholder="Full Name"
+        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+      />
+
+      <input
+        type="tel"
+        placeholder="Enter your mobile number"
+        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+      />
+
+      <input
+        type="text"
+        placeholder="House / Flat Number"
+        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+      />
+
+      <input
+        type="text"
+        placeholder="Street Address"
+        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+      />
+      <input
+        type="tel"
+        placeholder="Pin Code"
+        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+      />
+    </div>
+  </div>
+)}
+            
             </div>
 
             {/* Payment Method */}
@@ -118,7 +161,7 @@ export default function Checkout() {
                   <span>₹{subtotal.toLocaleString('en-IN')}</span>
                 </div>
               </div>
-             
+
 
               <button className="mt-6 w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
                 Place Order
