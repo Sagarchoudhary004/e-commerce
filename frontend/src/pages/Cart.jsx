@@ -11,7 +11,8 @@ export default function Cart() {
   const navigate = useNavigate();
   const handleCheckout = ()=>{
     // console.log("Cart data:", cart);
-    setCheckoutItems(cart);
+    // setCheckoutItems(cart);
+    setCheckoutItems(Cart)
     navigate("/checkout")
   }
 
