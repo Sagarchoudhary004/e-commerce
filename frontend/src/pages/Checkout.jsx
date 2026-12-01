@@ -4,7 +4,12 @@ import React, { useContext, useState } from 'react';
 import orderContext from '../context/orderContext';
 
 export default function Checkout() {
-  const { checkoutItems } = useContext(orderContext);
+  const { checkoutItems, addresses, setAddresses } = useContext(orderContext);
+  const [fullName, setFullName] = useState("");
+  const [mobileNumber, setMobileNumber] = useState("")
+  const [pincode, setPincode] = useState("")
+  const [houseName, setHouseName] = useState("")
+  const [streetAddress, setStreetAddress] = useState("")
   const [showForm, setShowForm] = useState(false);
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
@@ -13,6 +18,18 @@ export default function Checkout() {
   const openForm = () => {
     setShowForm(true);
   }
+  
+
+  const saveAddress = ()=>{
+     const newAddress = {
+    fullName,
+    mobileNumber,
+    houseName,
+    streetAddress,
+    pincode
+  };
+  }
+
 
   return (
     <section className="min-h-screen w-full bg-gray-50 px-4 py-8 sm:px-6">
@@ -52,29 +69,39 @@ export default function Checkout() {
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <input
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
                       type="text"
                       placeholder="Full Name"
                       className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <input
+                      value={mobileNumber}
+                      onChange={(e) => setMobileNumber(e.target.value)}
                       type="tel"
                       placeholder="Enter your mobile number"
                       className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <input
+                    value={houseName}
+                      onChange={(e) =>setHouseName(e.target.value)}
                       type="text"
                       placeholder="House / Flat Number"
                       className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <input
+                    value={streetAddress}
+                      onChange={(e) => setStreetAddress(e.target.value)}
                       type="text"
                       placeholder="Street Address"
                       className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     />
                     <input
+                    value={pincode}
+                      onChange={(e) => setPincode(e.target.value)}
                       type="tel"
                       placeholder="Pin Code"
                       className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"

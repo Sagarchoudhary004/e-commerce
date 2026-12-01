@@ -14,10 +14,18 @@ const OrderContextProvider = ({ children }) => {
         localStorage.setItem("checkoutItems", JSON.stringify(checkoutItems))
 
     }, [checkoutItems])
-    const [orders, setorders] = useState([])
+    const [orders, setorders] = useState([]);
+    const [addresses, setAddresses] = useState(()=>{
+        const savedAddress = localStorage.getItem("addresses")
+        return savedAddress ?JSON.parse(savedAddress):[];
+    })
+
+    useEffect(()=>{
+        localStorage.setItem("addresses", JSON.stringify(addresses))
+    },[addresses])
 
     return (
-        <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems }}>
+        <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems, addresses, setAddresses }}>
             {children}
         </orderContext.Provider>
     )
