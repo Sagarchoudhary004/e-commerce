@@ -1,17 +1,16 @@
 import { Outlet } from "react-router-dom";
 import Header from "../pages/Header";
 import Sidebar from "./Sidebar";
-import Products from "../pages/Products";
 
 
 export default function MainLayout() {
   return (
-    <div>
+    <div className="min-h-screen bg-slate-50">
         <Header/>
         
-        <div className="flex">
+        <div className="flex min-h-[calc(100dvh-64px)]">
             <Sidebar/>
-            <main className="flex-1 min-w-0"  >
+            <main className="min-w-0 flex-1 overflow-x-hidden" >
             <Outlet/>
             </main >
         </div>

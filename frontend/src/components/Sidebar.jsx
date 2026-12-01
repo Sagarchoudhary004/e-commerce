@@ -1,99 +1,46 @@
-
-import { MdMenu } from "react-icons/md";
-import { MdOutlineHome } from "react-icons/md";
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import { MdMenu, MdOutlineHome, MdAccountCircle } from "react-icons/md";
 import { FaShoppingCart } from "react-icons/fa";
-import { Link } from 'react-router-dom';
 import { AiFillProduct } from "react-icons/ai";
 import { BiCube } from "react-icons/bi";
-import { MdAccountCircle } from "react-icons/md";
-import { useState } from 'react';
+
+const links = [
+  { to: "/browse", label: "Home", Icon: MdOutlineHome },
+  { to: "/products", label: "Products", Icon: AiFillProduct },
+  { to: "/cart", label: "Cart", Icon: FaShoppingCart },
+  { to: "/orders", label: "Orders", Icon: BiCube },
+  { to: "/account", label: "Account", Icon: MdAccountCircle },
+];
 
 export default function Sidebar() {
-
-  const [isOpen, setOpen] = useState(false)
-  let menuText;
-
-if (isOpen) {
-  menuText = <span className="text-amber-50">Menu</span>;
-} else {
-  menuText = null;
-}
+  const [isOpen, setOpen] = useState(false);
 
   return (
-    <div className={`h-screen bg-[#061340] shadow-md  ${
-    isOpen
-      ? "w-[140px] sm:w-[200px]"
-      : "w-[60px] sm:w-[70px]"
-  }`}>
-      <div>
-        <header>
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              setOpen(pre => !pre); 
-            }}
-            className='flex items-center gap-5 pl-4 pt-5 cursor-pointer'>
-            <MdMenu color="white" size={30} />
-            {menuText}
-             
-            {/* AGAR YE IF ELSE SE NA KENA HO TO COMMENT BALE PART SE BHI KR SKTE H US ME EASY H */}
-
-
-            {/* {isOpen && (
-              <span className="text-amber-50">Menu</span>
-            )} */}
-          </button>
-
-
-        </header>
-
-        <Link
-          to="/browse"
-          className="flex items-center gap-5 mt-5 pl-4"
-        >
-          <MdOutlineHome color="white" size={30} />
-
-          {isOpen && (
-            <span className="text-amber-50">Home</span>
-          )}
-        </Link>
-
-        <Link
-        to= "/products"
-        className='flex items-center gap-5 mt-5 pl-4'>
-          <AiFillProduct color="white" size={30} />
-          {isOpen && (
-            <span className="text-amber-50">Products</span>
-          )}
-        </Link>
-
-        <Link
-        to ="/cart"
-         className='flex items-center gap-5 mt-5 pl-4'>
-          <FaShoppingCart color="white" size={30} />
-          {isOpen && (
-            <span className="text-amber-50">Cart</span>
-          )}
-        </Link>
-
-        <Link
-        to ="/orders"
-         className='flex items-center gap-5 mt-5 pl-4'>
-          <BiCube color="white" size={30} />
-          {isOpen && (
-            <span className="text-amber-50">Orders</span>
-          )}
-        </Link>
-        <Link
-        to ="/account"
-        className='flex items-center gap-5 mt-5 pl-4 '>
-          <MdAccountCircle color="white" size={30} />
-         {isOpen && (
-            <span className="text-amber-50">Account</span>
-          )}
-
-        </Link>
-      </div>
-    </div>
-  )
+    <aside className={`min-h-[calc(100dvh-64px)] shrink-0 self-stretch border-r border-white/10 bg-[#071735] text-white shadow-xl transition-[width] duration-200 ${isOpen ? "w-44 sm:w-56" : "w-[68px] sm:w-[76px]"}`}>
+      <button
+        type="button"
+        aria-label={isOpen ? "Collapse navigation" : "Expand navigation"}
+        aria-expanded={isOpen}
+        onClick={() => setOpen((open) => !open)}
+        className={`flex h-14 w-full items-center gap-4 px-5 text-slate-300 transition hover:bg-white/10 hover:text-white ${isOpen ? "justify-start" : "justify-center !px-0"}`}
+      >
+        <MdMenu size={25} />
+        {isOpen && <span className="text-sm font-semibold">Menu</span>}
+      </button>
+      <nav aria-label="Main navigation" className="space-y-1 px-2 pb-5">
+        {links.map(({ to, label, Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            title={!isOpen ? label : undefined}
+            className={({ isActive }) => `flex min-h-12 items-center gap-4 rounded-xl px-3 text-slate-300 transition hover:bg-white/10 hover:text-white ${isOpen ? "justify-start" : "justify-center !px-0"} ${isActive ? "bg-blue-500/20 text-blue-200 ring-1 ring-inset ring-blue-300/20" : ""}`}
+          >
+            <Icon size={23} className="shrink-0" />
+            {isOpen && <span className="text-sm font-medium">{label}</span>}
+          </NavLink>
+        ))}
+      </nav>
+    </aside>
+  );
 }
