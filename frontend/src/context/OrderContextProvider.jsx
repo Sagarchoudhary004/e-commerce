@@ -1,15 +1,23 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import orderContext from "./orderContext";
- 
 
 
-const OrderContextProvider = ({children})=>{
-    const [checkoutItems, setCheckoutItems] = useState([]);
+
+const OrderContextProvider = ({ children }) => {
+    const [checkoutItems, setCheckoutItems] = useState(() => {
+        const savedItems = localStorage.getItem("checkoutItems")
+        return savedItems ? JSON.parse(savedItems) : [];
+    });
+
+    useEffect(() => {
+        localStorage.setItem("checkoutItems", JSON.stringify(checkoutItems))
+
+    }, [checkoutItems])
     const [orders, setorders] = useState([])
 
-    return(
-        <orderContext.Provider value={{orders, setorders,checkoutItems,setCheckoutItems}}>
+    return (
+        <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems }}>
             {children}
         </orderContext.Provider>
     )

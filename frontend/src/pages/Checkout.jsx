@@ -43,45 +43,64 @@ export default function Checkout() {
               <button onClick={openForm} className="rounded-lg border border-blue-600 px-4 py-2 font-medium text-blue-600 hover:bg-blue-50">
                 + Add New Address
               </button>
+
               {showForm && (
-  <div className="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-5 sm:p-6">
-    <h2 className="mb-5 text-lg font-semibold text-gray-800">
-      Add New Address
-    </h2>
+                <div className="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-5 sm:p-6">
+                  <h2 className="mb-5 text-lg font-semibold text-gray-800">
+                    Add New Address
+                  </h2>
 
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <input
-        type="text"
-        placeholder="Full Name"
-        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-      />
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <input
+                      type="text"
+                      placeholder="Full Name"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
 
-      <input
-        type="tel"
-        placeholder="Enter your mobile number"
-        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-      />
+                    <input
+                      type="tel"
+                      placeholder="Enter your mobile number"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
 
-      <input
-        type="text"
-        placeholder="House / Flat Number"
-        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-      />
+                    <input
+                      type="text"
+                      placeholder="House / Flat Number"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
 
-      <input
-        type="text"
-        placeholder="Street Address"
-        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-      />
-      <input
-        type="tel"
-        placeholder="Pin Code"
-        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-      />
-    </div>
-  </div>
-)}
-            
+                    <input
+                      type="text"
+                      placeholder="Street Address"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                    <input
+                      type="tel"
+                      placeholder="Pin Code"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    />
+                  </div>
+                  <div className="mt-6 flex justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowForm(false)}
+                      className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                    >
+                      Cancel
+                    </button>
+
+                    <button
+                      type="button"
+                      className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+                    >
+                      Save Address
+                    </button>
+                  </div>
+                </div>
+
+              )}
+
+
             </div>
 
             {/* Payment Method */}
