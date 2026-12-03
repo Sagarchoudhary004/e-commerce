@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js"
 import route from "./router/userRouter.js"
+import addressRout from "./router/addressRoutes.js"
 import productRoute from "./router/productRouter.js"
 import cors from "cors"
 import cookieParser from "cookie-parser";
@@ -25,6 +26,7 @@ app.use(
 
 app.use("/api/v1/user",route)
 app.use("/api/v1/product",productRoute)
+app.use("/api/v1/address", addressRout);
 
 
 const PORT = process.env.PORT || 8000;

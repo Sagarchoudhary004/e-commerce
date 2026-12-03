@@ -18,16 +18,18 @@ export default function Checkout() {
   const openForm = () => {
     setShowForm(true);
   }
-  
 
-  const saveAddress = ()=>{
-     const newAddress = {
-    fullName,
-    mobileNumber,
-    houseName,
-    streetAddress,
-    pincode
-  };
+
+  const saveAddress = () => {
+    const newAddress = {
+      fullName,
+      mobileNumber,
+      houseName,
+      streetAddress,
+      pincode
+    };
+    const updateaddress = [...addresses, newAddress]
+    setAddresses(updateaddress);
   }
 
 
@@ -85,22 +87,22 @@ export default function Checkout() {
                     />
 
                     <input
-                    value={houseName}
-                      onChange={(e) =>setHouseName(e.target.value)}
+                      value={houseName}
+                      onChange={(e) => setHouseName(e.target.value)}
                       type="text"
                       placeholder="House / Flat Number"
                       className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     />
 
                     <input
-                    value={streetAddress}
+                      value={streetAddress}
                       onChange={(e) => setStreetAddress(e.target.value)}
                       type="text"
                       placeholder="Street Address"
                       className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                     />
                     <input
-                    value={pincode}
+                      value={pincode}
                       onChange={(e) => setPincode(e.target.value)}
                       type="tel"
                       placeholder="Pin Code"
@@ -117,16 +119,53 @@ export default function Checkout() {
                     </button>
 
                     <button
+                      onClick={() => {
+                        saveAddress();
+                        setShowForm(false)
+                      }}
                       type="button"
                       className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
                     >
                       Save Address
                     </button>
                   </div>
+
                 </div>
 
               )}
+              <div>
+                {/* <div>
+                          <h4 className="font-semibold text-gray-900">
+                            Sagar Choudhary
+                          </h4>
+                          <p className="text-xs text-gray-500">
+                            Home Address
+                          </p>
+                        </div>
+                      </div>
 
+                      <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+                        Selected
+                      </span>
+                    </div>
+
+                    <div className="ml-13 mt-4 space-y-2 text-sm text-gray-600">
+                      <p>House / Flat Number, Street Address</p>
+                      <p>Mobile: 9876543210</p>
+                      <p>PIN Code: 176061</p>
+                    </div>
+
+                    <div className="mt-5 flex justify-end gap-3 border-t border-blue-100 pt-4">
+                      <button className="text-sm font-medium text-blue-600 hover:text-blue-800">
+                        Edit
+                      </button>
+
+                      <button className="text-sm font-medium text-red-500 hover:text-red-700">
+                        Removea
+                      </button>
+                    </div>
+                  </div> */}
+              </div>
 
             </div>
 
