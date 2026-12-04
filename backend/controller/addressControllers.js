@@ -13,16 +13,31 @@ const addAddress = async (req, res) => {
       pincode,
     });
     res.status(201).json({
-      message:"Address created successfully",
-      address: savedAddress
-    })
+      message: "Address created successfully",
+      address: savedAddress,
+    });
   } catch (error) {
     res.status(500).json({
       message: "Failed to add address",
       error: error.message,
-    })
+    });
+  }
+};
+const getAddresses = async (req, res) => {
+  try {
+    const addresses = await Address.find({
+      userId: req.user.id,
+    });
+    res.status(200).json({
+      message: "address find successfully",
+      address: addresses,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Faild to find address",
+      error: error,
+    });
   }
 };
 
-
-export default addAddress
+export { addAddress, getAddresses };

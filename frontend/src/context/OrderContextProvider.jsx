@@ -15,14 +15,9 @@ const OrderContextProvider = ({ children }) => {
 
     }, [checkoutItems])
     const [orders, setorders] = useState([]);
-    const [addresses, setAddresses] = useState(()=>{
-        const savedAddress = localStorage.getItem("addresses")
-        return savedAddress ?JSON.parse(savedAddress):[];
-    })
+    const [addresses, setAddresses] = useState([])
 
-    useEffect(()=>{
-        localStorage.setItem("addresses", JSON.stringify(addresses))
-    },[addresses])
+  
 
     return (
         <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems, addresses, setAddresses }}>
