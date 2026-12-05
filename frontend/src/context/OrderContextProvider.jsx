@@ -17,7 +17,30 @@ const OrderContextProvider = ({ children }) => {
     const [orders, setorders] = useState([]);
     const [addresses, setAddresses] = useState([])
 
-  
+    useEffect(() => {
+        const fetchAddresses = async () => {
+            try {
+                const response = await fetch("http://localhost:8000/api/v1/address/getAddresses", {
+                    method: "GET",
+                    credentials: "include"
+                })
+                if (!response.ok) {
+                    throw new Error("Failed to fetch addresses");
+                }
+                const data = await response.json();
+                console.log(data)
+                setAddresses(data.address)
+                 
+            } catch (error) {
+                console.log("Error fetching addresses:", error);
+               
+            }
+        };
+
+        fetchAddresses();
+    }, []);
+
+
 
     return (
         <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems, addresses, setAddresses }}>

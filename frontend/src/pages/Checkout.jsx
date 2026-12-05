@@ -134,37 +134,11 @@ export default function Checkout() {
 
               )}
               <div>
-                {/* <div>
-                          <h4 className="font-semibold text-gray-900">
-                            Sagar Choudhary
-                          </h4>
-                          <p className="text-xs text-gray-500">
-                            Home Address
-                          </p>
-                        </div>
-                      </div>
-
-                      <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-                        Selected
-                      </span>
-                    </div>
-
-                    <div className="ml-13 mt-4 space-y-2 text-sm text-gray-600">
-                      <p>House / Flat Number, Street Address</p>
-                      <p>Mobile: 9876543210</p>
-                      <p>PIN Code: 176061</p>
-                    </div>
-
-                    <div className="mt-5 flex justify-end gap-3 border-t border-blue-100 pt-4">
-                      <button className="text-sm font-medium text-blue-600 hover:text-blue-800">
-                        Edit
-                      </button>
-
-                      <button className="text-sm font-medium text-red-500 hover:text-red-700">
-                        Removea
-                      </button>
-                    </div>
-                  </div> */}
+                {
+                  addresses.map((address)=>{
+                    
+                  })
+                }
               </div>
 
             </div>
