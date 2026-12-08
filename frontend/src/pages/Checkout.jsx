@@ -135,8 +135,8 @@ export default function Checkout() {
               )}
               <div>
                 {
-                  addresses.map((address)=>{
-                    
+                  addresses.map((address) => {
+
                   })
                 }
               </div>
