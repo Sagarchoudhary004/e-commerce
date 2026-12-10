@@ -11,6 +11,7 @@ export default function Checkout() {
   const [houseName, setHouseName] = useState("")
   const [streetAddress, setStreetAddress] = useState("")
   const [showForm, setShowForm] = useState(false);
+  const [selectedAddress, setSelectedAddress] = useState(null)
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0
@@ -20,14 +21,40 @@ export default function Checkout() {
   }
 
 
-  const saveAddress = () => {
+  const saveAddress = async () => {
     const newAddress = {
+
       fullName,
       mobileNumber,
       houseName,
       streetAddress,
-      pincode
+      pincode,
     };
+    try {
+      const response = await fetch("http://localhost:8000/api/v1/address/addAddress", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          fullName,
+          mobileNumber,
+          houseName,
+          streetAddress,
+          pincode,
+        })
+
+      })
+
+      if (!response.ok) {
+        throw new Error("Failed to save address");
+      }
+      const data = await response.json();
+      setAddresses([...addresses, data.address]);
+    } catch (error) {
+      console.log("Error faild to save addresses:", error);
+    }
     const updateaddress = [...addresses, newAddress]
     setAddresses(updateaddress);
   }
@@ -139,9 +166,10 @@ export default function Checkout() {
                   return (
                     <div
                       key={address._id}
-                      className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-blue-400 transition-all duration-300"
+                      className={`bg-white border ${selectedAddress && selectedAddress._id === address._id ? "border-blue-400" : "border-gray-200"}  
+                       rounded-xl p-5 shadow-sm hover:shadow-md  transition-all duration-300`}
                     >
-                      
+
                       <div className="flex justify-between items-center mb-4">
                         <h3 className="text-lg font-semibold text-gray-800">
                           {address.fullName}
@@ -152,7 +180,7 @@ export default function Checkout() {
                         </span>
                       </div>
 
-                      
+
                       <div className="space-y-2 text-sm text-gray-600">
                         <p>
                           <span className="font-medium text-gray-800">Mobile:</span>{" "}
@@ -175,9 +203,12 @@ export default function Checkout() {
                         </p>
                       </div>
 
-                     
-                      <div className="border-t border-gray-100 mt-4 pt-3 flex justify-end">
-                        <button className="text-sm font-semibold text-blue-600 hover:text-blue-800">
+
+                      <div
+
+                        className="border-t  border-gray-100 mt-4 pt-3 flex justify-end">
+                        <button onClick={() => setSelectedAddress(address)}
+                          className="text-sm font-semibold text-blue-600 hover:text-blue-800">
                           Deliver Here →
                         </button>
                       </div>
