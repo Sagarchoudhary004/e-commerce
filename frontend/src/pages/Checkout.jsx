@@ -133,13 +133,59 @@ export default function Checkout() {
                 </div>
 
               )}
-              <div>
-                {
-                  addresses.map((address) => {
 
-                  })
-                }
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {addresses.map((address) => {
+                  return (
+                    <div
+                      key={address._id}
+                      className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-blue-400 transition-all duration-300"
+                    >
+                      
+                      <div className="flex justify-between items-center mb-4">
+                        <h3 className="text-lg font-semibold text-gray-800">
+                          {address.fullName}
+                        </h3>
+
+                        <span className="text-xs font-medium bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
+                          Saved Address
+                        </span>
+                      </div>
+
+                      
+                      <div className="space-y-2 text-sm text-gray-600">
+                        <p>
+                          <span className="font-medium text-gray-800">Mobile:</span>{" "}
+                          {address.mobileNumber}
+                        </p>
+
+                        <p>
+                          <span className="font-medium text-gray-800">House:</span>{" "}
+                          {address.houseName}
+                        </p>
+
+                        <p>
+                          <span className="font-medium text-gray-800">Street:</span>{" "}
+                          {address.streetAddress}
+                        </p>
+
+                        <p>
+                          <span className="font-medium text-gray-800">Pincode:</span>{" "}
+                          {address.pincode}
+                        </p>
+                      </div>
+
+                     
+                      <div className="border-t border-gray-100 mt-4 pt-3 flex justify-end">
+                        <button className="text-sm font-semibold text-blue-600 hover:text-blue-800">
+                          Deliver Here →
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
+
 
             </div>
 
