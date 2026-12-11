@@ -39,5 +39,42 @@ const getAddresses = async (req, res) => {
     });
   }
 };
+const updateAddress = async (req, res) => {
+  try {
+    const { fullName, mobileNumber, houseName, streetAddress, pincode } =
+      req.body;
+    const address = await Address.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        userId: req.user.id,
+      },
+      {
+        fullName,
+        mobileNumber,
+        houseName,
+        streetAddress,
+        pincode,
+      },
+      {
+         new: true,
+        runValidators: true
+       },
+    );
+    if(address == null){
+     return res.status(404).json({
+        message: "address not found"
+      })
+    }
+    res.status(200).json({
+      message: "address update successfully",
+      address: address
+    })
+  } catch (error) {
+    res.status(500).json({
+      message: "Faild to update address",
+      error: error.message
+    })
+  }
+};
 
-export { addAddress, getAddresses };
+export { addAddress, getAddresses, updateAddress };
