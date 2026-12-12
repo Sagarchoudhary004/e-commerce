@@ -1,7 +1,9 @@
 
-import React, { useContext, useState } from 'react';
+import React, { use, useContext, useState } from 'react';
 
 import orderContext from '../context/orderContext';
+import { Pencil } from "lucide-react";
+
 
 export default function Checkout() {
   const { checkoutItems, addresses, setAddresses } = useContext(orderContext);
@@ -11,7 +13,8 @@ export default function Checkout() {
   const [houseName, setHouseName] = useState("")
   const [streetAddress, setStreetAddress] = useState("")
   const [showForm, setShowForm] = useState(false);
-  const [selectedAddress, setSelectedAddress] = useState(null)
+  const [selectedAddress, setSelectedAddress] = useState(null);
+  const [editAddressId, setEditAddressId] = useState(null);
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0
@@ -31,32 +34,65 @@ export default function Checkout() {
       pincode,
     };
     try {
-      const response = await fetch("http://localhost:8000/api/v1/address/addAddress", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          fullName,
-          mobileNumber,
-          houseName,
-          streetAddress,
-          pincode,
+      if (editAddressId === null) {
+        const response = await fetch("http://localhost:8000/api/v1/address/addAddress", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            fullName,
+            mobileNumber,
+            houseName,
+            streetAddress,
+            pincode,
+          })
+
         })
+        if (!response.ok) {
+          throw new Error("Failed to save address");
+        }
+        const data = await response.json();
+        setAddresses([...addresses, data.address]);
+      } else {
+        const editResponse = await fetch(`http://localhost:8000/api/v1/address/updateAddress/${editAddressId}`, {
+          method: "PUT",
+          credentials: 'include',
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            fullName,
+            mobileNumber,
+            houseName,
+            streetAddress,
+            pincode,
+          })
 
-      })
+        })
+        if (!editResponse.ok) {
+          throw new Error("Failed to edit address");
+        }
+        const data = await editResponse.json();
+        setAddresses(
+          addresses.map((address) => {
+            if(address._id == editAddressId){
+              return data.address
+            }else{
+               return address
+            }
+          })
+        );
 
-      if (!response.ok) {
-        throw new Error("Failed to save address");
       }
-      const data = await response.json();
-      setAddresses([...addresses, data.address]);
+
+
     } catch (error) {
       console.log("Error faild to save addresses:", error);
     }
-    const updateaddress = [...addresses, newAddress]
-    setAddresses(updateaddress);
+    // const updateaddress = [...addresses, newAddress]
+    // setAddresses(updateaddress);
   }
 
 
@@ -175,9 +211,26 @@ export default function Checkout() {
                           {address.fullName}
                         </h3>
 
-                        <span className="text-xs font-medium bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
-                          Saved Address
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => {
+                              setEditAddressId(address._id),
+                                setFullName(address.fullName),
+                                setHouseName(address.houseName),
+                                setMobileNumber(address.mobileNumber),
+                                setPincode(address.pincode),
+                                setStreetAddress(address.streetAddress),
+                                setShowForm(true);
+                            }}
+                            className="flex items-center gap-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-full">
+                            <Pencil size={13} />
+                            Edit
+                          </button>
+
+                          <span className="text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-full">
+                            Saved Address
+                          </span>
+                        </div>
                       </div>
 
 
@@ -211,6 +264,7 @@ export default function Checkout() {
                           className="text-sm font-semibold text-blue-600 hover:text-blue-800">
                           Deliver Here →
                         </button>
+
                       </div>
                     </div>
                   );
