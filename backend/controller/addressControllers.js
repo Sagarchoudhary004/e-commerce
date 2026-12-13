@@ -76,5 +76,27 @@ const updateAddress = async (req, res) => {
     })
   }
 };
+const deleteAddress = async (req,res)=>{
+  try {
+      const address = await Address.findOneAndDelete({
+        _id : req.params.id,
+        userId : req.user.id
+      })
+      if(address == null){
+     return res.status(404).json({
+        message: "address not found"
+      })
+    }
+     res.status(200).json({
+      message: "address delete successfully",
+      address: address
+    })
+  } catch (error) {
+    res.status(500).json({
+      message: "Faild to delete address",
+      error: error.message
+    })
+  }
+}
 
-export { addAddress, getAddresses, updateAddress };
+export { addAddress, getAddresses, updateAddress, deleteAddress };

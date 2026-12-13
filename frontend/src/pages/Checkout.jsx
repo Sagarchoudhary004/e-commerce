@@ -91,8 +91,7 @@ export default function Checkout() {
     } catch (error) {
       console.log("Error faild to save addresses:", error);
     }
-    // const updateaddress = [...addresses, newAddress]
-    // setAddresses(updateaddress);
+   
   }
 
 
