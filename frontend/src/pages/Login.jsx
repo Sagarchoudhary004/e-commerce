@@ -1,13 +1,14 @@
 
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom"
+import orderContext from "../context/orderContext";
 
 
 export default function Login() {
 
-
+  const{isLoggedIn, setisLoggedIn}= useContext(orderContext)
   const [isLogin, setLogin] = useState(true);
   const [fullName, setfullName] = useState("");
   const [email, setemail] = useState("");
@@ -70,7 +71,9 @@ export default function Login() {
         setpassword("");
 
         toast.success("login successfully!");
+        setisLoggedIn(true)
         navigate("/browse")
+        
 
       }
       catch (error) {

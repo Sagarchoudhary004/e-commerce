@@ -2,7 +2,7 @@
 import React, { use, useContext, useState } from 'react';
 
 import orderContext from '../context/orderContext';
-import { Pencil } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 
 
 export default function Checkout() {
@@ -15,6 +15,7 @@ export default function Checkout() {
   const [showForm, setShowForm] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [editAddressId, setEditAddressId] = useState(null);
+  const [deleteAddressId, setDeleteAddressId] = useState(null)
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0
@@ -77,10 +78,10 @@ export default function Checkout() {
         const data = await editResponse.json();
         setAddresses(
           addresses.map((address) => {
-            if(address._id == editAddressId){
+            if (address._id == editAddressId) {
               return data.address
-            }else{
-               return address
+            } else {
+              return address
             }
           })
         );
@@ -91,7 +92,26 @@ export default function Checkout() {
     } catch (error) {
       console.log("Error faild to save addresses:", error);
     }
-   
+
+  }
+  const handleDeleteAddress = async (id) => {
+    try {
+      const response = await fetch(`http://localhost:8000/api/v1/address/deleteAddress/${id}`, {
+        method: "DELETE",
+        credentials: 'include',
+        headers: {
+          "Content-Type": "application/json"
+        },
+      })
+      const result = addresses.filter((address)=>address._id !== id);
+       setAddresses(result)
+      if (!response.ok) {
+        throw new Error("Failed to delete address");
+      }
+    } catch (error) {
+      console.log("Error faild to delete address", error);
+      
+    }
   }
 
 
@@ -226,9 +246,14 @@ export default function Checkout() {
                             Edit
                           </button>
 
-                          <span className="text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-full">
-                            Saved Address
-                          </span>
+                          <button
+                            onClick={() => {
+                              handleDeleteAddress(address._id)
+                            }}
+                            className="text-xs inline-flex items-center gap-1 font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">
+                            <Trash2 size={15} />
+                            Delete
+                          </button>
                         </div>
                       </div>
 

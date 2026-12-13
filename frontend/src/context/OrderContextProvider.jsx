@@ -16,6 +16,7 @@ const OrderContextProvider = ({ children }) => {
     }, [checkoutItems])
     const [orders, setorders] = useState([]);
     const [addresses, setAddresses] = useState([])
+    const [isLoggedIn, setisLoggedIn] = useState(false)
 
     useEffect(() => {
         const fetchAddresses = async () => {
@@ -38,12 +39,12 @@ const OrderContextProvider = ({ children }) => {
         };
 
         fetchAddresses();
-    }, []);
+    }, [isLoggedIn]);
 
 
 
     return (
-        <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems, addresses, setAddresses }}>
+        <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems, addresses, setAddresses , isLoggedIn, setisLoggedIn }}>
             {children}
         </orderContext.Provider>
     )
