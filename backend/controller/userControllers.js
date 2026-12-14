@@ -1,7 +1,6 @@
 import User from "../models/userModels.js";
 import bcryptjs from "bcryptjs";
-import jwt from "jsonwebtoken"
-
+import jwt from "jsonwebtoken";
 
 export const registerUser = async (req, res) => {
   try {
@@ -27,10 +26,12 @@ export const registerUser = async (req, res) => {
       email,
       password: hashedPassword,
     });
+    const userResponse = user.toObject();
+    delete userResponse.password;
 
     res.status(201).json({
       message: "User registered successfully",
-      user,
+      user: userResponse
     });
   } catch (error) {
     res.status(500).json({
@@ -49,46 +50,64 @@ export const loginUser = async (req, res) => {
       });
     }
 
-      const existMail = await User.findOne({ email });
+    const existMail = await User.findOne({ email });
 
-      if (!existMail) {
-        return res.status(400).json({
-          message: "Invalid email or password",
-        });
-      }
-
-      
-
-      const isPasswordCorrect = await bcryptjs.compare(
-        password,
-        existMail.password
-      );
-
-      const tokenData = {
-        id:existMail._id
-      }
-      
-
-     if (isPasswordCorrect) {
-      
-        const token = await jwt.sign(tokenData,process.env.JWT_SECRET)
-        
-        res.cookie("token", token, {
-        httpOnly: true,
-    });
-
-       return res.status(200).json({
-          message: "welcome",
-          token: token,
-
-        },
-      )  
-     } else {
+    if (!existMail) {
       return res.status(400).json({
-          message: "Invalid email or password",
-        })
-     }
+        message: "Invalid email or password",
+      });
+    }
+
+    const isPasswordCorrect = await bcryptjs.compare(
+      password,
+      existMail.password,
+    );
+
+    const tokenData = {
+      id: existMail._id,
+    };
+
+    if (isPasswordCorrect) {
+      const token = await jwt.sign(tokenData, process.env.JWT_SECRET);
+
+      res.cookie("token", token, {
+        httpOnly: true,
+      });
+
+      return res.status(200).json({
+        message: "welcome",
+        token: token,
+      });
+    } else {
+      return res.status(400).json({
+        message: "Invalid email or password",
+      });
+    }
   } catch (error) {
-    console.log(error);
+    return res.status(500).json({
+      message: "internal server error",
+      error : error.message
+    })
+  }
+};
+
+export const getUser = async (req, res) => {
+  try {
+    const userData = await User.findById(req.user.id).select("-password");
+    if (userData == null) {
+      return res.status(404).json({
+        message: "user not found",
+      });
+    } else {
+      return res.status(200).json({
+        message: "user find successfully",
+        user: userData,
+      });
+    }
+  } catch (error) {
+    return res.status(500).json({
+      message: "Failed to find user",
+      error: error.message,
+    });
   }
 };

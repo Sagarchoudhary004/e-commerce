@@ -1,7 +1,7 @@
 import express from "express";
 
 import { registerUser } from "../controller/userControllers.js";
-import {loginUser} from "../controller/userControllers.js";
+import {loginUser, getUser} from "../controller/userControllers.js";
 import authMiddleware from "../middleware/authMiddleware.js"
 
 const router = express.Router();
@@ -14,4 +14,5 @@ router.get("/profile", authMiddleware, (req, res) => {
     user: req.user
   });
 });
+router.get("/getUser", authMiddleware, getUser)
 export default router;
