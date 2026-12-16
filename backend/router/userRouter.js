@@ -8,11 +8,17 @@ const router = express.Router();
 
 router.post("/register", registerUser);
 router.post("/login",loginUser)
-router.get("/profile", authMiddleware, (req, res) => {
-  res.json({
-    message: "Profile accessed successfully",
-    user: req.user
-  });
-});
+
+
+
+// router.get("/profile", authMiddleware, (req, res) => {
+//   res.json({
+//     message: "Profile accessed successfully",
+//     user: req.user
+//   });
+// });
+
+
+router.get("/profile", authMiddleware, getUser);
 router.get("/getUser", authMiddleware, getUser)
 export default router;
