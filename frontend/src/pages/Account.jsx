@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { Pencil, Trash2 } from "lucide-react";
 
 export default function Account() {
   const [user, setUser] = useState({});
@@ -154,9 +155,20 @@ export default function Account() {
                       {address.fullName}
                     </h3>
 
-                    <span className="text-[10px] bg-orange-50 text-orange-700 px-2 py-1 rounded-full whitespace-nowrap">
-                      Delivery Address
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        className="flex items-center gap-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-full">
+                        <Pencil size={13} />
+                        Edit
+                      </button>
+
+                      <button
+                       
+                        className="text-xs inline-flex items-center gap-1 font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">
+                        <Trash2 size={15} />
+                        Delete
+                      </button>
+                    </div>
                   </div>
 
                   <div className="space-y-1.5 text-xs text-gray-600">
