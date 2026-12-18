@@ -1,5 +1,6 @@
 
-import React, { use, useContext, useState } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import orderContext from '../context/orderContext';
 import { Pencil, Trash2 } from "lucide-react";
@@ -16,6 +17,7 @@ export default function Checkout() {
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [editAddressId, setEditAddressId] = useState(null);
   const [deleteAddressId, setDeleteAddressId] = useState(null)
+
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0
@@ -23,6 +25,30 @@ export default function Checkout() {
   const openForm = () => {
     setShowForm(true);
   }
+  const location = useLocation();
+  const openAddress = location.state?.openAddress ?? false;
+  useEffect(() => {
+    if (openAddress == true) {
+      setShowForm(true)
+    }
+  }, [openAddress])
+
+  const addressId = location.state?.addressId;
+
+  useEffect(() => {
+    const address = addresses.find(
+      (item) => item._id == addressId
+    )
+    if (address) {
+      setEditAddressId(address._id);
+      setFullName(address.fullName);
+      setMobileNumber(address.mobileNumber);
+      setPincode(address.pincode);
+      setHouseName(address.houseName);
+      setStreetAddress(address.streetAddress);
+      setShowForm(true);
+    }
+  }, [addressId, addresses])
 
 
   const saveAddress = async () => {
@@ -103,14 +129,14 @@ export default function Checkout() {
           "Content-Type": "application/json"
         },
       })
-      const result = addresses.filter((address)=>address._id !== id);
-       setAddresses(result)
+      const result = addresses.filter((address) => address._id !== id);
+      setAddresses(result)
       if (!response.ok) {
         throw new Error("Failed to delete address");
       }
     } catch (error) {
       console.log("Error faild to delete address", error);
-      
+
     }
   }
 

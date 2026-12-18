@@ -1,11 +1,39 @@
 
 import React, { useState, useEffect } from 'react';
 import { Pencil, Trash2 } from "lucide-react";
+import {useNavigate} from "react-router-dom"
 
 export default function Account() {
+  const navigate = useNavigate();
   const [user, setUser] = useState({});
   const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
+
+
+  const handleEdit = (address)=>{
+    navigate("/checkout", {state :{addressId: address._id}})
+  }
+  const addAddress = ()=>{
+    navigate("/checkout",{state:{openAddress : true}})
+  }
+  
+  const deleteAddress = async(id)=>{
+   try {
+    const response = await fetch(`http://localhost:8000/api/v1/address/deleteAddress/${id}`,{
+     method: 'DELETE',
+     credentials : 'include'
+    })
+    const  result = addresses.filter((address) => address._id !== id);
+    setAddresses(result)
+     if (!response.ok) {
+         throw new Error("Failed to delete address");
+       }
+   } catch (error) {
+     console.log("Failed to delete address",error);
+     
+   }
+  }
+
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -135,10 +163,8 @@ export default function Account() {
               Loading addresses...
             </p>
           ) : addresses.length === 0 ? (
-            <div className="text-center py-8 border border-dashed border-gray-300 rounded-lg">
-              <h3 className="text-sm font-medium text-gray-800">
-                No saved addresses
-              </h3>
+            <div className="text-center py-8 border border-dashed border-gray-300 rounded-lg text-blue-500">
+              <button onClick={addAddress}>+ Add New Address</button>
               <p className="text-xs text-gray-500 mt-1">
                 Your saved delivery addresses will appear here.
               </p>
@@ -157,13 +183,19 @@ export default function Account() {
 
                     <div className="flex items-center gap-2">
                       <button
+                      
+                      onClick={()=>{
+                        handleEdit(address)
+                      }}
                         className="flex items-center gap-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-full">
                         <Pencil size={13} />
                         Edit
                       </button>
 
                       <button
-                       
+                       onClick={()=>{
+                        deleteAddress(address._id)
+                       }}
                         className="text-xs inline-flex items-center gap-1 font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">
                         <Trash2 size={15} />
                         Delete
