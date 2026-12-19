@@ -1,6 +1,7 @@
 
 import React, { useContext, useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 import orderContext from '../context/orderContext';
 import { Pencil, Trash2 } from "lucide-react";
@@ -17,6 +18,22 @@ export default function Checkout() {
   const [selectedAddress, setSelectedAddress] = useState(null);
   const [editAddressId, setEditAddressId] = useState(null);
   const [deleteAddressId, setDeleteAddressId] = useState(null)
+
+
+  const handlePlaceOrder = () => {
+    if (selectedAddress == null) {
+      toast.error("Please select address first", {
+        id: "address-error"
+      });
+      return
+    }
+    }
+    if (checkoutItems.length == 0) {
+      toast.error("Plese add the item",{
+        id: "cart-error"
+      })
+    }
+  
 
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
@@ -403,7 +420,9 @@ export default function Checkout() {
               </div>
 
 
-              <button className="mt-6 w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
+              <button
+                onClick={handlePlaceOrder}
+                className="mt-6 w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
                 Place Order
               </button>
 
