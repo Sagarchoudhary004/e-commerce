@@ -77,26 +77,34 @@ const getOrderById = async (req, res) => {
     });
   }
 };
-const deleteOrder = async (req,res)=>{
+const cancelOrder  = async (req, res) => {
   try {
-    const deleteId = order.findOneAndDelete({
-      userId: req.user.id,
-      _id: req.params.id,
-    })
+    const cancelOrderid = await order.findOneAndUpdate(
+      {
+        userId: req.user.id,
+        _id: req.params.id,
+      },
+      {
+        orderStatus: "Cancelled",
+      },
+      {
+        new: true,
+      },
+    );
     if (!deleteId) {
-        return res.status(404).json({
-          message: "Order not found",
-        });
-      }
+      return res.status(404).json({
+        message: "Order not found",
+      });
+    }
     res.status(200).json({
-      message: "order delete successfully",
-      order:deleteId
-    })
+      message: "order cancel successfully",
+      order: cancelOrderid,
+    });
   } catch (error) {
     res.status(500).json({
-      message: "faild to delete order",
+      message: "faild to cancel order",
       error: error.message,
     });
   }
-}
-export { addorder, getMyOrders, getOrderById, deleteOrder };
+};
+export { addorder, getMyOrders, getOrderById, cancelOrder  };
