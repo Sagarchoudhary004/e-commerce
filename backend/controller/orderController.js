@@ -91,7 +91,7 @@ const cancelOrder  = async (req, res) => {
         new: true,
       },
     );
-    if (!deleteId) {
+    if (!cancelOrderid) {
       return res.status(404).json({
         message: "Order not found",
       });
