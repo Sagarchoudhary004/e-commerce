@@ -1,14 +1,17 @@
 
-import React, { useContext, useState, useEffect } from 'react';
+import React, { useContext, useState, useEffect, use } from 'react';
 import { useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
 import orderContext from '../context/orderContext';
+import CartContext from '../context/CartContext';
 import { Pencil, Trash2 } from "lucide-react";
 
 
 export default function Checkout() {
-  const { checkoutItems, addresses, setAddresses } = useContext(orderContext);
+  const {clearCart } = useContext(CartContext);
+  const { checkoutItems, addresses, setAddresses,clearCartData } = useContext(orderContext);
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("")
   const [pincode, setPincode] = useState("")
@@ -19,7 +22,7 @@ export default function Checkout() {
   const [editAddressId, setEditAddressId] = useState(null);
   const [deleteAddressId, setDeleteAddressId] = useState(null)
 
-
+const navigate = useNavigate()
   const handlePlaceOrder = async () => {
     if (selectedAddress == null) {
       toast.error("Please select address first", {
@@ -53,11 +56,21 @@ export default function Checkout() {
        if (!response.ok) {
             throw new Error("Failed to add order");
           }else{
-            toast.success("order placed successfully")
+            toast.success("order placed successfully",{
+              id:"order-success"
+            })
+            clearCart()
+            clearCartData()
+            navigate("/orders")
           }
+          
+          
   } catch (error) {
-        toast.error(error.message)
+        toast.error(error.message,{
+          id: "order-fail"
+        })
   }
+   
   }
    await orderdetail()
 }

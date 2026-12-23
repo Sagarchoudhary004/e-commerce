@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 
 import orderContext from "./orderContext";
+import { useCallback } from "react";
 
 
 
@@ -40,11 +41,15 @@ const OrderContextProvider = ({ children }) => {
 
         fetchAddresses();
     }, [isLoggedIn]);
+    const clearCartData = useCallback(()=>{
+        setCheckoutItems([]);
+        return localStorage.setItem("checkoutItems", JSON.stringify([]));
+    },[])
 
 
 
     return (
-        <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems, addresses, setAddresses , isLoggedIn, setisLoggedIn }}>
+        <orderContext.Provider value={{ orders, setorders, checkoutItems, setCheckoutItems, addresses, setAddresses , isLoggedIn, setisLoggedIn, clearCartData }}>
             {children}
         </orderContext.Provider>
     )
