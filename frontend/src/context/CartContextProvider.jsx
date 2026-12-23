@@ -42,9 +42,14 @@ const CartContextProvider = ({ children }) => {
         });
     }, []);
 
+    const clearCart = useCallback(()=>{
+        setCart([])
+        return localStorage.setItem("shopemate-cart", JSON.stringify([]));
+    },[]);
+
     const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
-    const value = useMemo(() => ({ cart, cartCount, addToCart, removeFromCart, updateQuantity }),
-     [cart, cartCount, addToCart, removeFromCart, updateQuantity]);
+    const value = useMemo(() => ({ cart, cartCount, addToCart, removeFromCart, updateQuantity, clearCart }),
+     [cart, cartCount, addToCart, removeFromCart, updateQuantity,clearCart]);
     return (
         <CartContext.Provider value={value}>
         {children}

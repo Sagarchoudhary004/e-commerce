@@ -20,27 +20,55 @@ export default function Checkout() {
   const [deleteAddressId, setDeleteAddressId] = useState(null)
 
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     if (selectedAddress == null) {
       toast.error("Please select address first", {
         id: "address-error"
       });
       return
     }
-    }
-    if (checkoutItems.length == 0) {
-      toast.error("Plese add the item",{
-        id: "cart-error"
-      })
-    }
+    
   
-
+  if (checkoutItems.length == 0) {
+    toast.error("Plese add the item", {
+      id: "cart-error"
+    })
+    return
+  }
+  const orderdetail = async () =>{
+  try {
+      const response = await fetch("http://localhost:8000/api/v1/order/addOrder",{
+        method: "POST",
+        credentials: "include", 
+        headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        items: checkoutItems,
+        deliveryAddress: selectedAddress
+      })
+      
+      }
+      )
+       if (!response.ok) {
+            throw new Error("Failed to add order");
+          }else{
+            toast.success("order placed successfully")
+          }
+  } catch (error) {
+        toast.error(error.message)
+  }
+  }
+   await orderdetail()
+}
   const subtotal = checkoutItems.reduce(
     (total, item) => total + Number(item.price) * item.quantity,
     0
+
   );
   const openForm = () => {
     setShowForm(true);
+
   }
   const location = useLocation();
   const openAddress = location.state?.openAddress ?? false;
@@ -421,6 +449,7 @@ export default function Checkout() {
 
 
               <button
+                
                 onClick={handlePlaceOrder}
                 className="mt-6 w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
                 Place Order
