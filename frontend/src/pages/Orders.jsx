@@ -30,6 +30,9 @@ export default function Orders() {
 
     orderData();
   }, [setorders]);
+  
+
+  
 
   const handleCancelOrder = async (orderId) => {
     try {
@@ -58,7 +61,8 @@ export default function Orders() {
       console.log("faild to cancel order", error);
 
     }
-  }
+  } 
+  
 
   return (
     <div className="min-h-screen bg-gray-50 px-3 py-6 sm:px-6">
@@ -229,7 +233,14 @@ export default function Orders() {
                   {/* Cancel Order */}
                   <button
 
-                   onClick={() => handleCancelOrder(order._id)}
+                    onClick={() => {
+                      
+                      const result = window.confirm("Are you sure you want to cancel this order?");
+                      if(result === true){
+                        handleCancelOrder(order._id)
+                      }
+                    }
+                    }
                     disabled={
                       order.orderStatus === "Cancelled" ||
                       order.orderStatus === "Delivered"
