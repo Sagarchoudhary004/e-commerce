@@ -42,11 +42,17 @@ export default function Orders() {
       })
       if (!response.ok) {
         throw new Error("Faild to cancel order")
-      } 
+      }
       const data = await response.json()
-      setorders(
-        orders.map
-      )
+      setorders((prevOrders) =>
+        prevOrders.map((order) => {
+          if (order._id === orderId) {
+            return data.order;
+          } else {
+            return order;
+          }
+        })
+      );
 
     } catch (error) {
       console.log("faild to cancel order", error);
@@ -108,10 +114,10 @@ export default function Orders() {
                     </p>
 
                     <span className={`mt-1 inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold ${order.orderStatus === "Delivered"
-                        ? "bg-green-100 text-green-700"
-                        : order.orderStatus === "Cancelled"
-                          ? "bg-red-100 text-red-700"
-                          : "bg-yellow-100 text-yellow-700"
+                      ? "bg-green-100 text-green-700"
+                      : order.orderStatus === "Cancelled"
+                        ? "bg-red-100 text-red-700"
+                        : "bg-yellow-100 text-yellow-700"
                       }`}>
                       {order.orderStatus}
                     </span>
@@ -223,7 +229,7 @@ export default function Orders() {
                   {/* Cancel Order */}
                   <button
 
-                    onClick={handleCancelOrder}
+                   onClick={() => handleCancelOrder(order._id)}
                     disabled={
                       order.orderStatus === "Cancelled" ||
                       order.orderStatus === "Delivered"
