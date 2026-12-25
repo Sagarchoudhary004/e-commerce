@@ -1,6 +1,7 @@
 
 import React, { useContext, useEffect } from 'react';
 import orderContext from '../context/orderContext';
+import toast from 'react-hot-toast';
 
 export default function Orders() {
   const { setorders, orders } = useContext(orderContext);
@@ -30,9 +31,9 @@ export default function Orders() {
 
     orderData();
   }, [setorders]);
-  
 
-  
+
+
 
   const handleCancelOrder = async (orderId) => {
     try {
@@ -61,34 +62,34 @@ export default function Orders() {
       console.log("faild to cancel order", error);
 
     }
-  } 
+  }
 
-  const handleDelete = async(orderId)=>{
+  const handleDelete = async (orderId) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/v1/order/deleteOrder/${orderId}`,{
+      const response = await fetch(`http://localhost:8000/api/v1/order/deleteOrder/${orderId}`, {
         method: "DELETE",
         credentials: "include",
         headers: {
-            "Content-Type": "application/json"
-          },
+          "Content-Type": "application/json"
+        },
       });
-      if(!response.ok){
+      if (!response.ok) {
         throw new Error("Faild to delete order")
       }
-      const data =  await response.json()
-      setorders((deleteorders)=>{
-        return deleteorders.filter((order)=>{
+      const data = await response.json()
+      setorders((deleteorders) => {
+        return deleteorders.filter((order) => {
           return order._id !== orderId
         })
-        
+
       })
-    
+
     } catch (error) {
       console.log("Faild to delete order", error);
-      
+
     }
   }
-  
+
 
   return (
     <div className="min-h-screen bg-gray-50 px-3 py-6 sm:px-6">
@@ -260,9 +261,9 @@ export default function Orders() {
                   <button
 
                     onClick={() => {
-                      
+
                       const result = window.confirm("Are you sure you want to cancel this order?");
-                      if(result === true){
+                      if (result === true) {
                         handleCancelOrder(order._id)
                       }
                     }
@@ -278,7 +279,16 @@ export default function Orders() {
 
                   {/* Delete Order */}
                   <button
-                    onClick={() => { handleDelete(order._id)}}
+                    onClick={() => {
+                      if (order.orderStatus === "Cancelled") {
+                        handleDelete(order._id)
+                      } else {
+                        toast.error("Please cancel the order first", {
+                          id: "first"
+                        })
+                      }
+                    }
+                    }
                     className="rounded-lg bg-gray-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gray-700"
                   >
                     Delete

@@ -14,12 +14,15 @@ export default function Browse() {
       .then((response) => setProducts(response.data.products || []))
       .catch((error) => {
         console.error('Error fetching products:', error);
-        toast.error('Unable to load products.');
+        toast.error('Unable to load products.',{
+          id:"load-error"
+        });
       });
   }, []);
 
   return (
-    <section className="mx-auto max-w-[1500px] px-3 py-4 sm:px-5 sm:py-6 lg:px-7">
+    // <section className="mx-auto max-w-[1500px] px-3 py-4 sm:px-5 sm:py-6 lg:px-7">
+    <section className="w-full px-3 py-4 sm:px-4 sm:py-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2 sm:mb-5">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-600 sm:text-xs">Discover</p>
@@ -40,7 +43,7 @@ export default function Browse() {
                 <h2 className="mt-2 line-clamp-2 min-h-10 text-xs font-semibold leading-5 text-slate-900 sm:text-sm">{product.productName}</h2>
                 <p className="mt-1 text-sm font-bold text-emerald-700 sm:text-base">₹{Number(product.price).toLocaleString('en-IN')}</p>
               </button>
-              <button disabled={product.stock <= 0} onClick={() => { addToCart(product); toast.success('Added to cart'); }} className="mt-2 min-h-9 w-full rounded-lg bg-blue-600 px-2 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-[.99] disabled:cursor-not-allowed disabled:bg-slate-400 sm:mt-3 sm:min-h-10 sm:text-sm">
+              <button disabled={product.stock <= 0} onClick={() => { addToCart(product); toast.success('Added to cart',{id:"cart"}); }} className="mt-2 min-h-9 w-full rounded-lg bg-blue-600 px-2 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-[.99] disabled:cursor-not-allowed disabled:bg-slate-400 sm:mt-3 sm:min-h-10 sm:text-sm">
                 {product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
               </button>
             </article>

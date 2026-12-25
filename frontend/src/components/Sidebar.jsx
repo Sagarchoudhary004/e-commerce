@@ -17,7 +17,8 @@ export default function Sidebar() {
   const [isOpen, setOpen] = useState(false);
 
   return (
-    <aside className={`min-h-[calc(100dvh-64px)] shrink-0 self-stretch border-r border-white/10 bg-[#071735] text-white shadow-xl transition-[width] duration-200 ${isOpen ? "w-44 sm:w-56" : "w-[68px] sm:w-[76px]"}`}>
+    // <aside className={`min-h-[calc(100dvh-64px)] shrink-0 self-stretch border-r border-white/10 bg-[#071735] text-white shadow-xl transition-[width] duration-200 ${isOpen ? "w-44 sm:w-56" : "w-[68px] sm:w-[76px]"}`}>
+       <aside className={`sticky top-0 z-40 h-[calc(100dvh-72px)] sm:h-[calc(100dvh-80px)] self-start overflow-y-auto shrink-0 border-r border-white/10 bg-[#071735] text-white shadow-xl transition-[width] duration-200 ${isOpen ? "w-44 sm:w-56" : "w-[68px] sm:w-[76px]"}`}>
       <button
         type="button"
         aria-label={isOpen ? "Collapse navigation" : "Expand navigation"}

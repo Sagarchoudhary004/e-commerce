@@ -39,7 +39,9 @@ export default function Login() {
         setemail("");
         setpassword("");
 
-        toast.success("Account created successfully!");
+        toast.success("Account created successfully!",{
+          id: "success"
+        });
 
 
       }
@@ -70,7 +72,9 @@ export default function Login() {
         setemail("");
         setpassword("");
 
-        toast.success("login successfully!");
+        toast.success("login successfully!",{
+          id: "login-success"
+        });
         setisLoggedIn(true)
         navigate("/browse")
         
@@ -78,7 +82,9 @@ export default function Login() {
       }
       catch (error) {
         console.log(error);
-        toast.error("Invalid Email Or Password");
+        toast.error("Invalid Email Or Password",{
+          id: "login-error"
+        });
       }
     };
 

@@ -136,7 +136,7 @@ export default function ProductDetails() {
 
                                 <button
                                     disabled={product.stock <= 0}
-                                    onClick={() => { addToCart(product); toast.success('Added to cart'); }}
+                                    onClick={() => { addToCart(product); toast.success('Added to cart',{id:"cart"}); }}
                                     className="mt-3 w-full rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white
                                  shadow-sm transition duration-200 hover:bg-blue-700 cursor-pointer
                                 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-gray-400 sm:w-fit sm:min-w-48"
