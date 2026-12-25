@@ -65,7 +65,7 @@ export default function Orders() {
 
   const handleDelete = async(orderId)=>{
     try {
-      const response = await fetch('',{
+      const response = await fetch(`http://localhost:8000/api/v1/order/deleteOrder/${orderId}`,{
         method: "DELETE",
         credentials: "include",
         headers: {
@@ -278,7 +278,7 @@ export default function Orders() {
 
                   {/* Delete Order */}
                   <button
-                    onClick={() => { handleDelete}}
+                    onClick={() => { handleDelete(order._id)}}
                     className="rounded-lg bg-gray-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gray-700"
                   >
                     Delete

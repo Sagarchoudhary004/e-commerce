@@ -77,7 +77,7 @@ const getOrderById = async (req, res) => {
     });
   }
 };
-const cancelOrder  = async (req, res) => {
+const cancelOrder = async (req, res) => {
   try {
     const cancelOrderid = await order.findOneAndUpdate(
       {
@@ -107,4 +107,27 @@ const cancelOrder  = async (req, res) => {
     });
   }
 };
-export { addorder, getMyOrders, getOrderById, cancelOrder  };
+const deleteOrder = async (req, res) => {
+  try {
+    const deleteOrderid = await order.findOneAndDelete(
+      {
+        userId: req.user.id,
+        _id: req.params.id
+      });
+      if(deleteOrderid == null){
+       return res.status(404).json({
+          message: "Faild to find order"
+        })}
+        res.status(200).json({
+          message:"order deleted successfully",
+          deleteOrderid:deleteOrderid
+        })
+      
+  } catch (error) {
+    res.status(500).json({
+      message: "Faild to delete order",
+      error: error.message,
+    })
+  }
+};
+export { addorder, getMyOrders, getOrderById, cancelOrder , deleteOrder};
