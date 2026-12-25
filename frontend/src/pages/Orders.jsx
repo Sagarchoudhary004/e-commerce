@@ -62,6 +62,32 @@ export default function Orders() {
 
     }
   } 
+
+  const handleDelete = async(orderId)=>{
+    try {
+      const response = await fetch('',{
+        method: "DELETE",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json"
+          },
+      });
+      if(!response.ok){
+        throw new Error("Faild to delete order")
+      }
+      const data =  await response.json()
+      setorders((deleteorders)=>{
+        return deleteorders.filter((order)=>{
+          return order._id !== orderId
+        })
+        
+      })
+    
+    } catch (error) {
+      console.log("Faild to delete order", error);
+      
+    }
+  }
   
 
   return (
@@ -252,7 +278,7 @@ export default function Orders() {
 
                   {/* Delete Order */}
                   <button
-                    onClick={() => { }}
+                    onClick={() => { handleDelete}}
                     className="rounded-lg bg-gray-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gray-700"
                   >
                     Delete
