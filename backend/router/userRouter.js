@@ -1,13 +1,14 @@
 import express from "express";
 
 import { registerUser } from "../controller/userControllers.js";
-import {loginUser, getUser} from "../controller/userControllers.js";
+import {loginUser, getUser, logoutUser} from "../controller/userControllers.js";
 import authMiddleware from "../middleware/authMiddleware.js"
 
 const router = express.Router();
 
 router.post("/register", registerUser);
 router.post("/login",loginUser)
+router.post("/logout",logoutUser)
 
 
 
